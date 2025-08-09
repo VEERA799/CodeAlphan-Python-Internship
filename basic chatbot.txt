@@ -1,0 +1,28 @@
+def respond(user):
+    text = user.lower()
+    if any(g in text for g in ["hello", "hi", "hey"]):
+        return "Hi! How can I help you today?"
+    if "how are you" in text:
+        return "I'm a simple bot, but I'm doing fine — thanks!"
+    if any(q in text for q in ["time", "date"]):
+        from datetime import datetime
+        return "Current time: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    if "help" in text:
+        return "I can respond to greetings, 'how are you', ask for the time, or say 'bye' to exit."
+    if any(b in text for b in ["bye", "exit", "quit"]):
+        return "Goodbye! Have a great day."
+    return "Sorry, I don't understand that yet. Try 'hello', 'how are you', or 'time'."
+
+def chat():
+    print("Simple rule-based chatbot. Type 'bye' to exit.")
+    while True:
+        u = input("You: ").strip()
+        if not u:
+            continue
+        reply = respond(u)
+        print("Bot:", reply)
+        if any(b in u.lower() for b in ["bye", "exit", "quit"]):
+            break
+
+if _name_ == "_main_":
+    chat()

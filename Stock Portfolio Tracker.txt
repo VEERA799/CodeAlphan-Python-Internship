@@ -1,0 +1,70 @@
+import csv
+import sys
+
+PRICES = {
+    "AAPL": 180.00,
+    "TSLA": 250.00,
+    "GOOG": 120.00,
+    "MSFT": 320.00,
+    "AMZN": 100.00
+}
+
+def input_portfolio():
+    portfolio = {}
+    print("Enter your stocks. Type DONE when finished.")
+    while True:
+        sym = input("Ticker (e.g. AAPL) or DONE: ").strip().upper()
+        if sym == "DONE":
+            break
+        if not sym:
+            continue
+        try:
+            qty = float(input(f"Quantity of {sym}: ").strip())
+        except ValueError:
+            print("Invalid quantity — try again.")
+            continue
+        portfolio[sym] = portfolio.get(sym, 0) + qty
+    return portfolio
+
+def compute_value(portfolio, prices):
+    breakdown = []
+    total = 0.0
+    for sym, qty in portfolio.items():
+        price = prices.get(sym)
+        if price is None:
+            print(f"Warning: No hardcoded price for {sym}. Using 0.0")
+            price = 0.0
+        value = qty * price
+        breakdown.append((sym, qty, price, value))
+        total += value
+    return breakdown, total
+
+def save_csv(breakdown, total, filename="portfolio.csv"):
+    with open(filename, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Ticker", "Quantity", "Price", "Value"])
+        for row in breakdown:
+            writer.writerow(row)
+        writer.writerow([])
+        writer.writerow(["TOTAL", "", "", total])
+    print(f"Saved portfolio to {filename}")
+
+def main():
+    print("Simple Stock Portfolio Tracker")
+    portfolio = input_portfolio()
+    if not portfolio:
+        print("No stocks entered. Exiting.")
+        sys.exit(0)
+
+    breakdown, total = compute_value(portfolio, PRICES)
+    print("\nPortfolio breakdown:")
+    for sym, qty, price, value in breakdown:
+        print(f"{sym:6} qty={qty:8}  price={price:8.2f}  value={value:10.2f}")
+    print(f"\nTotal investment value: {total:.2f}")
+
+    save = input("Save to CSV? (y/N): ").strip().lower()
+    if save == "y":
+        save_csv(breakdown, total)
+
+if _name_ == "_main_":
+    main()

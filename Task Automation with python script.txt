@@ -1,0 +1,54 @@
+import os
+import shutil
+import re
+
+def move_jpgs(src_folder, dest_folder):
+    os.makedirs(dest_folder, exist_ok=True)
+    moved = 0
+    for name in os.listdir(src_folder):
+        if name.lower().endswith(".jpg") or name.lower().endswith(".jpeg"):
+            src = os.path.join(src_folder, name)
+            dst = os.path.join(dest_folder, name)
+            shutil.move(src, dst)
+            moved += 1
+    print(f"Moved {moved} .jpg/.jpeg files from {src_folder} to {dest_folder}")
+
+def extract_emails(input_file, output_file):
+    with open(input_file, "r", encoding="utf-8", errors="ignore") as f:
+        text = f.read()
+    emails = set(re.findall(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+", text))
+    with open(output_file, "w", encoding="utf-8") as out:
+        for e in sorted(emails): no 
+            out.write(e + "\n")
+    print(f"Extracted {len(emails)} unique emails to {output_file}")
+
+def menu():
+    print("Task Automation Menu:")
+    print("1) Move .jpg/.jpeg files to a folder")
+    print("2) Extract emails from a text file")
+    print("0) Exit")
+    choice = input("Choice: ").strip()
+    return choice
+
+if _name_ == "_main_":
+    while True:
+        c = menu()
+        if c == "1":
+            src = input("Source folder path: ").strip()
+            dest = input("Destination folder path: ").strip()
+            if not os.path.isdir(src):
+                print("Source folder doesn't exist.")
+            else:
+                move_jpgs(src, dest)
+        elif c == "2":
+            infile = input("Input text file path: ").strip()
+            outfile = input("Output file for emails (e.g. emails.txt): ").strip()
+            if not os.path.isfile(infile):
+                print("Input file doesn't exist.")
+            else:
+                extract_emails(infile, outfile)
+        elif c == "0":
+            print("Bye.")
+            break
+        else:
+            print("Invalid choice.")

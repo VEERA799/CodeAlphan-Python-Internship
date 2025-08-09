@@ -1,0 +1,49 @@
+import random
+
+WORDS = ["python", "hangman", "developer", "algorithm", "challenge"]
+
+def display_state(secret, guessed_letters, remaining):
+    revealed = " ".join(c if c in guessed_letters else "_" for c in secret)
+    print("\nWord:   ", revealed)
+    print("Guessed:", " ".join(sorted(guessed_letters)))
+    print(f"Remaining incorrect guesses: {remaining}")
+
+def play():
+    secret = random.choice(WORDS)
+    guessed_letters = set()
+    incorrect = 6
+
+    print("Welcome to Hangman!")
+    while True:
+        display_state(secret, guessed_letters, incorrect)
+        if all(c in guessed_letters for c in secret):
+            print("\n You won! The word was:", secret)
+            break
+        if incorrect <= 0:
+            print("\n You lost. The word was:", secret)
+            break
+
+        guess = input("Enter a letter (or 'quit' to exit): ").strip().lower()
+        if not guess:
+            continue
+        if guess == "quit":
+            print("Goodbye!")
+            break
+        if len(guess) != 1 or not guess.isalpha():
+            print("Please enter a single letter.")
+            continue
+
+        if guess in guessed_letters:
+            print("You've already guessed that.")
+            continue
+
+        if guess in secret:
+            print("Nice! That letter is in the word.")
+            guessed_letters.add(guess)
+        else:
+            print("Nope.")
+            guessed_letters.add(guess)
+            incorrect -= 1
+
+if _name_ == "_main_":
+    play()
